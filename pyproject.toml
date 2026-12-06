@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "diskscope"
+version = "0.1.0"
+description = "A read-only storage analyzer: scan disk usage, find duplicate files and review cleanup candidates."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kleberson Duarte" }]
+keywords = ["disk-usage", "storage", "duplicates", "cleanup", "cli"]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.7",
+    "send2trash>=1.8",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+diskscope = "diskscope.cli:app"
+
+[project.gui-scripts]
+diskscope-gui = "diskscope.gui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diskscope"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
